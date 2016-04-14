@@ -48,8 +48,9 @@ First, add the rocm repository server key to your local apt-get key list.
 
 Next, add the following entry to the systems /etc/apt/sources.list:
 
-<code>## ROCm repository.
-deb [arch=amd64] http://atlpackages01.amd.com:81/repos/apt/debian/ trusty main</code>
+<code>## ROCm repository.</code>
+
+<code>deb [arch=amd64] http://atlpackages01.amd.com:81/repos/apt/debian/ trusty main</code>
 
 Finally, update your apt-get repository list:
 
