@@ -25,7 +25,7 @@ In addition the following mirror repositories that support the HCC compiler are 
 * [clang](https://github.com/RadeonOpenCompute/clang/tree/roc-1.0)
 
 ### Getting ROCm Code
-Source code can be cloned from each of the GitHub repositories using git, or users can use the repo command and the manifest file available at [https://github.com/RadeonOpenCompute/ROCm/tree/roc-1.0](https://github.com/RadeonOpenCompute/ROCm/tree/roc-1.0) to download the entire ROCm 1.0 source code.
+Source code can be cloned from each of the GitHub repositories using git, or users can use the repo command and the ROCm 1.0 manifest file to download the entire ROCm 1.0 source code.
 
 <code>mkdir ROCm && cd ROCm</code>
 
@@ -38,7 +38,6 @@ This will pull all of the open source code associated with the ROCm 1.0 release.
 ### Building the open source binaries
 
 ### Installing from the ROCm repositories
-
 
 ### Closed Source Components
 The ROCm platform relies on a few closed source components to provide legacy functionality like HSAIL finalization and debugging/profiling support. These components are only available through the ROCm repositories, and will either be deprecated or become open source components in the future. These components are made available in the following packages:
