@@ -17,6 +17,11 @@ The latest tested version of the drivers, tools, libraries and source code for t
 * [ROCT-Thunk-Interface](https://github.com/RadeonOpenCompute/ROCT-Thunk-Interface/tree/dev)
 * [HCC compiler](https://github.com/RadeonOpenCompute/hcc/tree/roc-1.0)
 * [LLVM-AMDGPU-Assembler-Extra](https://github.com/RadeonOpenCompute/LLVM-AMDGPU-Assembler-Extra/tree/master)
+* [ROCnRDMA](https://github.com/RadeonOpenCompute/ROCnRDMA/tree/dev)
+
+In addition the following mirror repositories that support the HCC compiler are also available on GitHub, and frozen for the roc-1.0 release:
+
+[llvm](https://github.com/RadeonOpenCompute/llvm/tree/roc-1.0)
 
 ### Getting ROCm code
 
