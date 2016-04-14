@@ -31,7 +31,7 @@ AMD is hosting both debian and rpm repositories for the ROCm 1.0 packages. The p
 For Debian based systems, like Ubuntu, configure the Debian ROCm repository. First, add the rocm repository server key to the systems local apt-get key list.
 
 <code>wget -O - http://atlpackages01.amd.com:81/repos/apt/debian/rocm.gpg.key > rocm.gpg.key</code>
-<code>apt-key add rocm.gpg.key</code>
+<code>sudo apt-key add rocm.gpg.key</code>
 
 Next, add the following entry to the end of the systems /etc/apt/sources.list file:
 
@@ -54,7 +54,7 @@ The ROCm platform relies on a few closed source components to provide legacy fun
 
 *  hsa-ext-rocm-dev
 
-### Getting ROCm Code
+### Getting ROCm Source Code
 Modifications can be made to the ROCm 1.0 components by modifying the open source code base and rebuilding the components. Source code can be cloned from each of the GitHub repositories using git, or users can use the repo command and the ROCm 1.0 manifest file to download the entire ROCm 1.0 source code.
 
 <code>mkdir ROCm && cd ROCm</code>
