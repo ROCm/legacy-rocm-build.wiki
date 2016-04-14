@@ -62,7 +62,7 @@ To install the entire user mode ROCm software stack, execute the following comma
 
 #### RPM repository - dnf (yum)
 
-### Closed Source Components
+#### Closed Source Components
 The ROCm platform relies on a few closed source components to provide legacy functionality like HSAIL finalization and debugging/profiling support. These components are only available through the ROCm repositories, and will either be deprecated or become open source components in the future. These components are made available in the following packages:
 
 *  hsa-ext-rocm-dev
