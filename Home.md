@@ -37,7 +37,25 @@ These series of commands will pull all of the open source code associated with t
 
 ### Building the open source binaries
 
-### Installing from the ROCm repositories
+### Installing from AMD ROCm Repositories
+AMD is hosting both debian and rpm repositories for the ROCm 1.0 packages. The packages in both repositories have been signed to ensure their integrity. Directions for each repository flavor are given below:
+
+#### Debian repository - apt-get
+First, add the rocm repository server key to your local apt-get key list.
+
+<code>wget -O - http://atlpackages01.amd.com:81/repos/apt/debian/rocm.gpg.key > rocm.gpg.key</code>
+<code>apt-key add rocm.gpg.key</code>
+
+Next, add the following entry to the systems /etc/apt/sources.list:
+
+<code>## ROCm repository.
+deb [arch=amd64] http://atlpackages01.amd.com:81/repos/apt/debian/ trusty main</code>
+
+Finally, update your apt-get repository list:
+
+<code>sudo apt-get update<code>
+
+#### RPM repository - dnf (yum)
 
 ### Closed Source Components
 The ROCm platform relies on a few closed source components to provide legacy functionality like HSAIL finalization and debugging/profiling support. These components are only available through the ROCm repositories, and will either be deprecated or become open source components in the future. These components are made available in the following packages:
