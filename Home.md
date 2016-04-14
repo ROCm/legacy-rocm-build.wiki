@@ -27,5 +27,3 @@ In addition the following mirror repositories that support the HCC compiler are 
 ### Getting ROCm code
 
 ### Installing from the ROCm repositories
-
-###
