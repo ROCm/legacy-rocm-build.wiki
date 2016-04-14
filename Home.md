@@ -21,7 +21,7 @@ The latest tested version of the drivers, tools, libraries and source code for t
 
 In addition the following mirror repositories that support the HCC compiler are also available on GitHub, and frozen for the roc-1.0 release:
 
-[llvm](https://github.com/RadeonOpenCompute/llvm/tree/roc-1.0)
+* [llvm](https://github.com/RadeonOpenCompute/llvm/tree/roc-1.0)
 
 ### Getting ROCm code
 
