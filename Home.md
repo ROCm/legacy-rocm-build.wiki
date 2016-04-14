@@ -25,5 +25,8 @@ In addition the following mirror repositories that support the HCC compiler are 
 * [clang](https://github.com/RadeonOpenCompute/clang/tree/roc-1.0)
 
 ### Getting ROCm code
+Source code can be cloned from each of the GitHub repositories using git, or users can use the repo command and the manifest file available at [https://github.com/RadeonOpenCompute/ROCm/tree/roc-1.0](https://github.com/RadeonOpenCompute/ROCm/tree/roc-1.0) to download the entire ROCm 1.0 source code.
 
+<code>repo init -u https://github.com/RadeonOpenCompute/ROCm.git</code>
+<code>repo sync</code>
 ### Installing from the ROCm repositories
