@@ -24,19 +24,6 @@ In addition the following mirror repositories that support the HCC compiler are 
 * [llvm](https://github.com/RadeonOpenCompute/llvm/tree/roc-1.0)
 * [clang](https://github.com/RadeonOpenCompute/clang/tree/roc-1.0)
 
-### Getting ROCm Code
-Source code can be cloned from each of the GitHub repositories using git, or users can use the repo command and the ROCm 1.0 manifest file to download the entire ROCm 1.0 source code.
-
-<code>mkdir ROCm && cd ROCm</code>
-
-<code>repo init -u https://github.com/RadeonOpenCompute/ROCm.git -b roc-1.0</code>
-
-<code>repo sync</code>
-
-These series of commands will pull all of the open source code associated with the ROCm 1.0 release.
-
-### Building the open source binaries
-
 ### Installing from AMD ROCm Repositories
 AMD is hosting both debian and rpm repositories for the ROCm 1.0 packages. The packages in both repositories have been signed to ensure package integrity. Directions for each repository are given below:
 
@@ -66,3 +53,16 @@ To install the entire user mode ROCm software stack, execute the following comma
 The ROCm platform relies on a few closed source components to provide legacy functionality like HSAIL finalization and debugging/profiling support. These components are only available through the ROCm repositories, and will either be deprecated or become open source components in the future. These components are made available in the following packages:
 
 *  hsa-ext-rocm-dev
+
+### Getting ROCm Code
+Modifications can be made to the ROCm 1.0 components by modifying the open source code base and rebuilding the components. Source code can be cloned from each of the GitHub repositories using git, or users can use the repo command and the ROCm 1.0 manifest file to download the entire ROCm 1.0 source code.
+
+<code>mkdir ROCm && cd ROCm</code>
+
+<code>repo init -u https://github.com/RadeonOpenCompute/ROCm.git -b roc-1.0</code>
+
+<code>repo sync</code>
+
+These series of commands will pull all of the open source code associated with the ROCm 1.0 release.
+
+### Building the open source binaries
