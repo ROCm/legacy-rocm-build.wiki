@@ -33,7 +33,7 @@ Source code can be cloned from each of the GitHub repositories using git, or use
 
 <code>repo sync</code>
 
-This will pull all of the open source code associated with the ROCm 1.0 release.
+These series of commands will pull all of the open source code associated with the ROCm 1.0 release.
 
 ### Building the open source binaries
 
