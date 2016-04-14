@@ -12,9 +12,9 @@ Using our knowledge of the HSA Standards and, more importantly, the HSA 1.0 Runt
 ### The Latest ROCm Platform - ROCm 1.0
 The latest tested version of the drivers, tools, libraries and source code for the ROCm platform have been released and are available under the rocm-1.0 branches of the following GitHub repositories:
 
-[ROCK-Kernel-Driver](https://github.com/RadeonOpenCompute/ROCK-Kernel-Driver/tree/dev)
-[ROCR-Runtime](https://github.com/RadeonOpenCompute/ROCR-Runtime/tree/dev)
-[ROCT-Thunk-Interface](https://github.com/RadeonOpenCompute/ROCT-Thunk-Interface/tree/dev)
+* [ROCK-Kernel-Driver](https://github.com/RadeonOpenCompute/ROCK-Kernel-Driver/tree/dev)
+* [ROCR-Runtime](https://github.com/RadeonOpenCompute/ROCR-Runtime/tree/dev)
+* [ROCT-Thunk-Interface](https://github.com/RadeonOpenCompute/ROCT-Thunk-Interface/tree/dev)
 
 ### Getting ROCm code
 
