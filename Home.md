@@ -41,7 +41,7 @@ These series of commands will pull all of the open source code associated with t
 AMD is hosting both debian and rpm repositories for the ROCm 1.0 packages. The packages in both repositories have been signed to ensure their integrity. Directions for each repository flavor are given below:
 
 #### Debian repository - apt-get
-First, add the rocm repository server key to the systems local apt-get key list.
+For Debian based systems, like Ubuntu, configure the Debian ROCm repository. First, add the rocm repository server key to the systems local apt-get key list.
 
 <code>wget -O - http://atlpackages01.amd.com:81/repos/apt/debian/rocm.gpg.key > rocm.gpg.key</code>
 <code>apt-key add rocm.gpg.key</code>
