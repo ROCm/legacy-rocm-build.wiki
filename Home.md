@@ -1,5 +1,5 @@
 ## Are you ready to ROCK!
-The ROCm Platform Deliver on the Vison of the  Boltzmann Initiative, bringing new opportunities in GPU Computing Research.
+The ROCm Platform delivers on the vision of the  Boltzmann Initiative, bringing new opportunities in GPU Computing Research.
 
 On November 16th, 2015, the Radeon Technology Group rolled out Boltzmann Initiative with three core foundation elements:
 
