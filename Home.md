@@ -31,8 +31,8 @@ AMD is hosting both debian and rpm repositories for the ROCm 1.0 packages. The p
 For Debian based systems, like Ubuntu, configure the Debian ROCm repository as follows:
 
 ```shell
-wget -qO - http://atlpackages01.amd.com:81/repos/apt/debian/rocm.gpg.key | sudo apt-key add -
-sudo sh -c 'echo deb [arch=amd64] http://atlpackages01.amd.com:81/repos/apt/debian/ trusty main > /etc/apt/sources.list.d/rocm.list'
+wget -qO - http://atlpackages01.amd.com:81/rocm/apt/debian/rocm.gpg.key | sudo apt-key add -
+sudo sh -c 'echo deb [arch=amd64] http://atlpackages01.amd.com:81/rocm/apt/debian/ trusty main > /etc/apt/sources.list.d/rocm.list'
 ```
 
 Finally, update the apt-get repository list and install:
