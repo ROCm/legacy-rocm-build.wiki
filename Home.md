@@ -41,6 +41,11 @@ Finally, update the apt-get repository list and install:
 sudo apt-get update
 sudo apt-get install rocm-dev
 ```
+To un-install the entire user mode software stack execute:
+
+```shell
+sudo apt-get autoremove rocm-dev
+```
 
 #### RPM repository - dnf (yum)
 
