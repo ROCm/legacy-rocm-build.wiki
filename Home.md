@@ -28,15 +28,19 @@ In addition the following mirror repositories that support the HCC compiler are 
 AMD is hosting both debian and rpm repositories for the ROCm 1.0 packages. The packages in both repositories have been signed to ensure package integrity. Directions for each repository are given below:
 
 #### Debian repository - apt-get
-For Debian based systems, like Ubuntu, configure the Debian ROCm repository. First, add the rocm repository server key to the systems local apt-get key list.
+For Debian based systems, like Ubuntu, configure the Debian ROCm repository as follows:
 
-<code>wget -O - http://atlpackages01.amd.com:81/repos/apt/debian/rocm.gpg.key | sudo apt-get add -</code>
-<code>sudo sh -c 'echo deb [arch=amd64] http://atlpackages01.amd.com:81/repos/apt/debian/ trusty main > /etc/apt/sources.list.d/rocm.list'</code>
+```bash
+wget -O - http://atlpackages01.amd.com:81/repos/apt/debian/rocm.gpg.key | sudo apt-get add -
+sudo sh -c 'echo deb [arch=amd64] http://atlpackages01.amd.com:81/repos/apt/debian/ trusty main > /etc/apt/sources.list.d/rocm.list'
+```
 
 Finally, update the apt-get repository list and install:
 
-<code>sudo apt-get update<code>
-<code>sudo apt-get install rocm-dev</code>
+```
+sudo apt-get update
+sudo apt-get install rocm-dev
+```
 
 #### RPM repository - dnf (yum)
 
