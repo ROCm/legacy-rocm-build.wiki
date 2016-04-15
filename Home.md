@@ -35,17 +35,19 @@ wget -qO - http://atlpackages01.amd.com:81/rocm/apt/debian/rocm.gpg.key | sudo a
 sudo sh -c 'echo deb [arch=amd64] http://atlpackages01.amd.com:81/rocm/apt/debian/ trusty main > /etc/apt/sources.list.d/rocm.list'
 ```
 
-Finally, update the apt-get repository list and install:
+Finally, update the apt-get repository list and install the rocm-rel driver package and the rocm-dev development package:
 
 ```shell
 sudo apt-get update
+sudo apt-get install rocm-rel
 sudo apt-get install rocm-dev
 ```
-To un-install the entire user mode software stack execute:
+To un-install the entire rocm-dev development package execute:
 
 ```shell
 sudo apt-get autoremove rocm-dev
 ```
+The rocm driver package can be un-installed in a similar way, but the kernel images will remain on the system.
 
 #### RPM repository - dnf (yum)
 
