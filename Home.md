@@ -30,14 +30,14 @@ AMD is hosting both debian and rpm repositories for the ROCm 1.0 packages. The p
 #### Debian repository - apt-get
 For Debian based systems, like Ubuntu, configure the Debian ROCm repository as follows:
 
-```bash
-wget -O - http://atlpackages01.amd.com:81/repos/apt/debian/rocm.gpg.key | sudo apt-get add -
+```shell
+wget -qO - http://atlpackages01.amd.com:81/repos/apt/debian/rocm.gpg.key | sudo apt-key add -
 sudo sh -c 'echo deb [arch=amd64] http://atlpackages01.amd.com:81/repos/apt/debian/ trusty main > /etc/apt/sources.list.d/rocm.list'
 ```
 
 Finally, update the apt-get repository list and install:
 
-```
+```shell
 sudo apt-get update
 sudo apt-get install rocm-dev
 ```
@@ -52,11 +52,21 @@ The ROCm platform relies on a few closed source components to provide legacy fun
 ### Getting ROCm Source Code
 Modifications can be made to the ROCm 1.0 components by modifying the open source code base and rebuilding the components. Source code can be cloned from each of the GitHub repositories using git, or users can use the repo command and the ROCm 1.0 manifest file to download the entire ROCm 1.0 source code.
 
-<code>mkdir ROCm && cd ROCm</code>
+#### Installing repo
+Google's repo tool allows you to manage multiple git repositories simultaneously. You can install it by executing the following commands:
 
-<code>repo init -u https://github.com/RadeonOpenCompute/ROCm.git -b roc-1.0</code>
+```shell
+curl https://storage.googleapis.com/git-repo-downloads/repo > ~/bin/repo
+chmod a+x ~/bin/repo
+```
+Note: make sure ~/bin exists and it is part of your PATH
 
-<code>repo sync</code>
+#### Cloning the code
+```shell
+mkdir ROCm && cd ROCm
+repo init -u https://github.com/RadeonOpenCompute/ROCm.git -b roc-1.0
+repo sync
+```
 
 These series of commands will pull all of the open source code associated with the ROCm 1.0 release.
 
