@@ -47,7 +47,7 @@ To un-install the entire rocm-dev development package execute:
 ```shell
 sudo apt-get autoremove rocm-dev
 ```
-The rocm driver package can be un-installed in a similar way, but the kernel images will remain on the system.
+The rocm driver package can be un-installed in a similar way, but the kernel images will remain on the system because apt-get will never remove old kernels by default (refer to the file /etc/apt/apt.conf.d/01autoremove-kernels). Kernel images can be removed manually using dpkg or apt-get directly on the package names.
 
 #### RPM repository - dnf (yum)
 
