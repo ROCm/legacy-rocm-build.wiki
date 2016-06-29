@@ -19,7 +19,9 @@ composed of several components based on our efforts to develop the
 Heterogeneous System Architecture for APUs, including the new AMDGPU driver,
 the Kernel Fusion Driver (KFD), the HSA+ Runtime and an LLVM based compilation
 stack for the building of key language support. This support starts with AMD’s
-FIJI Family of dGPU, but support is planned to expand to include future ASICS.
+FIJI Family of dGPU Radeon R9 Nano,Radeon R9 Fury, Radeon R9 Fury X, Firepro S9330 x2.
+
+By overwhelming demand, Over the summer, we will be filling out ROCm Platform  with  support for Radeon R9 290, Radeon R9 390, Radeon RX480, FirePro W8100, FirePro W9100, FirePro S9150, FirePro S9170.  Keep watching the ROCm repo. 
 
 ### The Latest ROCm Platform - ROCm 1.1
 The latest tested version of the drivers, tools, libraries and source code for
