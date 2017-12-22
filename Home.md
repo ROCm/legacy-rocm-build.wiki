@@ -90,25 +90,70 @@ but has the following sha1sum hash:
 
 f0d739836a9094004b0a39058d046349aacc1178  rocm.gpg.key
 
-##### Install or update ROCm 
+##### Install or Update
+Next, update the apt-get repository list and install/update the rocm package:
+
+>**Warning**: Before proceeding, make sure to completely
+>[uninstall any previous ROCm package](https://github.com/RadeonOpenCompute/ROCm#removing-pre-release-packages):
 
 ```shell
 sudo apt-get update
-sudo apt-get install rocm rocm-opencl-dev
+sudo apt-get install rocm-dkms
 ```
 
-Then, make the ROCm kernel your default kernel. If using grub2 as your bootloader, you can edit the GRUB_DEFAULT variable in the following file:
+With move to upstreaming the KFD driver and the support of DKMS,  for all Console aka headless user you will need  add all  your users to the  'video" group by setting the unix permisions
 
 ```shell
-sudo nano /etc/default/grub
+sudo usermod -a -G video <username>
 ```
-set the GRUB_Default 
-Edit: GRUB_DEFAULT="Advanced options for Ubuntu>Ubuntu, with Linux 4.11.0-kfd-compute-rocm-rel-1.6-115"
-```shell
-sudo update-grub
-```
-------------------------------------
 
+Once complete, reboot your system.
+
+We recommend you [verify your installation](https://github.com/RadeonOpenCompute/ROCm#verify-installation) to make sure everything completed successfully.
+
+#### To install ROCm with Developer Preview of OpenCL 
+
+##### Start by following the instruction of installing ROCm with Debian repository:
+
+ at the step "sudo apt-get install rocm-dkms" replace it with:
+ 
+ ```shell
+ sudo apt-get install rocm-dkms rocm-opencl
+ ```
+ 
+ To install the development kit for OpenCL, which includes the OpenCL header files, execute this installation command:
+ 
+ ```shell
+ sudo apt-get install rocm-opencl-dev
+  ```
+  
+ Then follow the direction for Debian Repository 
+ 
+###### Upon restart, To test your OpenCL instance 
+
+ Build and run Hello World OCL app..
+
+HelloWorld sample:
+```
+ wget https://raw.githubusercontent.com/bgaster/opencl-book-samples/master/src/Chapter_2/HelloWorld/HelloWorld.cpp
+ wget https://raw.githubusercontent.com/bgaster/opencl-book-samples/master/src/Chapter_2/HelloWorld/HelloWorld.cl
+```
+
+ Build it using the default ROCm OpenCL include and library locations:
+```
+g++ -I /opt/rocm/opencl/include/ ./HelloWorld.cpp -o HelloWorld -L/opt/rocm/opencl/lib/x86_64 -lOpenCL
+```
+
+ Run it:
+ ```
+ ./HelloWorld
+```
+
+##### Un-install
+To un-install the entire rocm development package execute:
+
+```shell
+sudo apt-get autoremove rocm-dkms
 #### Fedora Install 
 Use the  dnf (yum) repository for installation of rpm packages.
 To configure a system to use the ROCm rpm directory create the file
