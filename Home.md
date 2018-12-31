@@ -32,6 +32,7 @@ In order to focus our development efforts on these domains of interest, ROCm sup
 Because the ROCm Platform has a focus on particular computational domains, we offer official support for a selection of AMD GPUs that are designed to offer good performance and price in these domains.
 
 ROCm officially supports AMD GPUs that use following chips:
+
   * GFX8 GPUs
     * "Fiji" chips, such as on the AMD Radeon R9 Fury X and Radeon Instinct MI8
     * "Polaris 10" chips, such as on the AMD Radeon RX 580 and Radeon Instinct MI6
@@ -44,6 +45,7 @@ ROCm officially supports AMD GPUs that use following chips:
 ROCm is a collection of software ranging from drivers and runtimes to libraries and developer tools.
 Some of this software may work with more GPUs than the "officially supported" list above, though AMD does not make any official claims of support for these devices on the ROCm software platform.
 The following list of GPUs are enabled in the ROCm software, though full support is not guaranteed:
+
   * GFX7 GPUs
     * "Hawaii" chips, such as the AMD Radeon R9 390X and FirePro W9100
 
@@ -187,6 +189,8 @@ The latest supported version of the drivers, tools, libraries and source code fo
   - [Asynchronous Task and Memory Interface (ATMI)](https://github.com/RadeonOpenCompute/atmi/tree/4dd14ad8)
   - [ROCr Debug Agent](https://github.com/ROCm-Developer-Tools/rocr_debug_agent/tree/roc-2.0.0)
   - [ROCm Code Object Manager](https://github.com/RadeonOpenCompute/ROCm-CompilerSupport/tree/roc-2.0.0)
+  - [ROC Profiler](https://github.com/ROCm-Developer-Tools/rocprofiler/tree/roc-2.0.0)
+  - [Radeon Compute Profiler](https://github.com/GPUOpen-Tools/RCP/tree/v5.6)
   - Example Applications:
     - [HCC Examples](https://github.com/ROCm-Developer-Tools/HCC-Example-Application/tree/ffd65333)
     - [HIP Examples](https://github.com/ROCm-Developer-Tools/HIP-Examples/tree/roc-2.0.x)
@@ -204,6 +208,7 @@ The latest supported version of the drivers, tools, libraries and source code fo
   - [ROCm SMI Lib](https://github.com/RadeonOpenCompute/rocm_smi_lib/tree/roc-2.0.0)
   - [RCCL](https://github.com/ROCmSoftwarePlatform/rccl/tree/0.7.1)
   - [MIVisionX](https://github.com/GPUOpen-ProfessionalCompute-Libraries/MIVisionX/tree/1.0.0)
+  - [CUB HIP](https://github.com/ROCmSoftwarePlatform/cub-hip/tree/hip_port_1.7.4)
 
 #### Supported Operating Systems - New operating systems available
 
@@ -271,6 +276,8 @@ The packages for each of the major ROCm components are:
   - Asynchronous Task and Memory Interface (ATMI): `atmi`
   - ROCr Debug Agent: `rocr_debug_agent`
   - ROCm Code Object Manager: `comgr`
+  - ROC Profiler: `rocprofiler-dev`
+  - Radeon Compute Profiler: `rocm-profiler`
 * ROCm Libraries
   - rocBLAS: `rocblas`
   - hipBLAS: `hipblas`
@@ -285,6 +292,7 @@ The packages for each of the major ROCm components are:
   - ROCm SMI Lib: `rocm_smi_lib64`
   - RCCL: `rccl`
   - MIVisionX: `mivisionx`
+  - CUB HIP: `cub-hip`
 
 To make it easier to install ROCm, the AMD binary repos provide a number of meta-packages that will automatically install multiple other packages.
 For example, `rocm-dkms` is the primary meta-package that is used to install most of the base technology needed for ROCm to operate.
@@ -421,7 +429,7 @@ In particular, if you are trying to install on a system with a limited amount of
 To do that, you can run the following installation command **instead** of the command to install `rocm-dkms`.
 
 ```shell
-sudo apt-get install dkms rock-dkms rocm-opencl
+sudo apt-get install dkms rock-dkms rocm-opencl-dev
 ```
 
 ##### How to uninstall from Ubuntu 16.04 or Ubuntu 18.04
@@ -584,7 +592,7 @@ In particular, if you are trying to install on a system with a limited amount of
 To do that, you can run the following installation command **instead** of the command to install `rocm-dkms`.
 
 ```shell
-sudo yum install rock-dkms rocm-opencl
+sudo yum install rock-dkms rocm-opencl-devel
 ```
 
 ##### Compiling applications using HCC, HIP, and other ROCm software
