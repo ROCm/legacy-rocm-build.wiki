@@ -6,12 +6,12 @@ Please refer ROCm Documentation [here](https://rocm-documentation.readthedocs.io
 ### Current ROCm Version: 2.7
 
  
-- [New features and enhancements in ROCm 2.6](#new-features-and-enhancements-in-rocm-26)
-- [The latest ROCm platform - ROCm 2.6](#the-latest-rocm-platform---rocm-260)
+- [New features and enhancements in ROCm 2.7](#new-features-and-enhancements-in-rocm-26)
+- [The latest ROCm platform - ROCm 2.7](#the-latest-rocm-platform---rocm-260)
 - [Hardware Support](#hardware-support)
   * [Supported GPUs](#supported-gpus)
   * [Supported CPUs](#supported-cpus)
-  * [Not supported or limited support under ROCm 2.7](#not-supported-or-limited-support-under-rocm)
+  * [Not supported or limited support under ROCm](#not-supported-or-limited-support-under-rocm)
 - [Supported Operating Systems](#supported-operating-systems---new-operating-systems-available)
   * [ROCm support in upstream Linux kernels](#rocm-support-in-upstream-linux-kernels)
 - [Installing from AMD ROCm repositories](#installing-from-amd-rocm-repositories)
@@ -78,11 +78,11 @@ The latest supported version of the drivers, tools, libraries and source code fo
     - [ROCm OpenCL Driver](http://github.com/RadeonOpenCompute/ROCm-OpenCL-Driver/tree/roc-2.7.0)
     - The ROCm OpenCL compiler, which is created from the following components:
       - [ROCm LLVM OCL](http://github.com/RadeonOpenCompute/llvm/tree/roc-ocl-2.7.0)
-      -[ROCm LLVM HCC](http://github.com/RadeonOpenCompute/llvm/tree/roc-hcc-2.7.0)
+      - [ROCm LLVM HCC](http://github.com/RadeonOpenCompute/llvm/tree/roc-hcc-2.7.0)
       - [ROCm Clang](http://github.com/RadeonOpenCompute/clang/tree/roc-2.7.0)
       - [ROCm lld OCL](http://github.com/RadeonOpenCompute/lld/tree/roc-ocl-2.7.0)
       - [ROCm lld HCC](http://github.com/RadeonOpenCompute/lld/tree/roc-hcc-2.7.0)
-  - [ROCm Device Libraries](https://github.com/RadeonOpenCompute/ROCm-Device-Libs/tree/roc-hcc-2.7.0)
+      - [ROCm Device Libraries](https://github.com/RadeonOpenCompute/ROCm-Device-Libs/tree/roc-hcc-2.7.0)
   - [ROCM Clang-OCL Kernel Compiler](https://github.com/RadeonOpenCompute/clang-ocl/tree/roc-2.7.0)
   - [Asynchronous Task and Memory Interface (ATMI)](https://github.com/RadeonOpenCompute/atmi/tree/rocm_2.7.0)
   - [ROCr Debug Agent](https://github.com/ROCm-Developer-Tools/rocr_debug_agent/tree/roc-2.7.0)
@@ -178,8 +178,7 @@ ROCm.
 
 For a more detailed list of hardware support, please see [the following documentation](https://rocm.github.io/hardware.html).
 
-Supported CPUs
-^^^^^^^^^^^^^^
+####Supported CPUs
 
 As described above, GFX8 GPUs require PCIe 3.0 with PCIe atomics in
 order to run ROCm. In particular, the CPU and every active PCIe point
@@ -608,7 +607,7 @@ https://www.softwarecollections.org/en/scls/rhscl/devtoolset-7/
 
 Note that devtoolset-7 is a Software Collections package, and it is not supported by AMD.
 
-##### Prepare CentOS/RHEL (7.4, 7.5, 7.6) for DKMS Install
+##### Prepare CentOS/RHEL 7(7.6) for DKMS Install
 
 Installing kernel drivers on CentOS/RHEL 7.4/7.5/7.6 requires dkms tool being installed:
 
@@ -813,16 +812,10 @@ OpenCL.  HIP and hc language share the same compiler technology, so
 many hc kernel language features (including inline assembly) are also
 available through the HIP compilation path.
 
-#### hipThrust
+#### hip-thrust
 
 hip-thrust has been removed in ROCm2.7.
 
-#### Final notes
-
--  OpenCL Runtime and Compiler will be submitted to the Khronos Group
-   for conformance testing prior to its final release.
-
-
-
 ### Final notes
+
 * OpenCL Runtime and Compiler will be submitted to the Khronos Group for conformance testing prior to its final release.
