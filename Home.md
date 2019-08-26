@@ -3,15 +3,16 @@ The ROCm Platform brings a rich foundation to advanced computing by seamlessly i
 This software enables the high-performance operation of AMD GPUs for computationally oriented tasks in the Linux operating system.
 Please refer ROCm Documentation [here](https://rocm-documentation.readthedocs.io/en/latest/)
 
-### Current ROCm Version: 2.6
+### Current ROCm Version: 2.7
 
+ 
+- [New features and enhancements in ROCm 2.6](#new-features-and-enhancements-in-rocm-26)
+- [The latest ROCm platform - ROCm 2.6](#the-latest-rocm-platform---rocm-260)
 - [Hardware Support](#hardware-support)
   * [Supported GPUs](#supported-gpus)
   * [Supported CPUs](#supported-cpus)
-  * [Not supported or limited support under ROCm](#not-supported-or-limited-support-under-rocm)
-- [New features and enhancements in ROCm 2.6](#new-features-and-enhancements-in-rocm-26)
-- [The latest ROCm platform - ROCm 2.6](#the-latest-rocm-platform---rocm-260)
-  * [Supported Operating Systems](#supported-operating-systems---new-operating-systems-available)
+  * [Not supported or limited support under ROCm 2.7](#not-supported-or-limited-support-under-rocm)
+- [Supported Operating Systems](#supported-operating-systems---new-operating-systems-available)
   * [ROCm support in upstream Linux kernels](#rocm-support-in-upstream-linux-kernels)
 - [Installing from AMD ROCm repositories](#installing-from-amd-rocm-repositories)
   * [ROCm Binary Package Structure](#rocm-binary-package-structure)
@@ -26,246 +27,300 @@ Please refer ROCm Documentation [here](https://rocm-documentation.readthedocs.io
 - [Deprecation Notice](#deprecation-notice)
 - [Final notes](#final-notes)
 
-### Hardware Support
-ROCm is focused on using AMD GPUs to accelerate computational tasks such as machine learning, engineering workloads, and scientific computing.
-In order to focus our development efforts on these domains of interest, ROCm supports a targeted set of hardware configurations which are detailed further in this section.
 
-#### Supported GPUs
-Because the ROCm Platform has a focus on particular computational domains, we offer official support for a selection of AMD GPUs that are designed to offer good performance and price in these domains.
+### New features and enhancements in ROCm 2.7
 
-ROCm officially supports AMD GPUs that use following chips:
+#### [rocFFT] Real FFT Functional
 
-  * GFX8 GPUs
-    * "Fiji" chips, such as on the AMD Radeon R9 Fury X and Radeon Instinct MI8
-    * "Polaris 10" chips, such as on the AMD Radeon RX 580 and Radeon Instinct MI6
-    * "Polaris 11" chips, such as on the AMD Radeon RX 570 and Radeon Pro WX 4100
-    * "Polaris 12" chips, such as on the AMD Radeon RX 550 and Radeon RX 540
-  * GFX9 GPUs
-    * "Vega 10" chips, such as on the AMD Radeon RX Vega 64 and Radeon Instinct MI25
-    * "Vega 7nm" chips, such as the AMD Radeon VII
+Improved real/complex 1D even-length transforms of unit stride. Performance improvements of up to 4.5x are observed. Large problem sizes should see approximately 2x.
 
-ROCm is a collection of software ranging from drivers and runtimes to libraries and developer tools.
-Some of this software may work with more GPUs than the "officially supported" list above, though AMD does not make any official claims of support for these devices on the ROCm software platform.
-The following list of GPUs are enabled in the ROCm software, though full support is not guaranteed:
-
-  * GFX7 GPUs
-    * "Hawaii" chips, such as the AMD Radeon R9 390X and FirePro W9100
-
-As described in the next section, GFX8 GPUs require PCI Express 3.0 (PCIe 3.0) with support for PCIe atomics. This requires both CPU and motherboard support. GFX9 GPUs, by default, also require PCIe 3.0 with support for PCIe atomics, but they can operate in most cases without this capability.
-
-At this time, the integrated GPUs in AMD APUs are not officially supported targets for ROCm.
-As descried [below](#limited-support), "Carrizo", "Bristol Ridge", and "Raven Ridge" APUs are enabled in our upstream drivers and the ROCm OpenCL runtime.
-However, they are not enabled in our HCC or HIP runtimes, and may not work due to motherboard or OEM hardware limitations.
-As such, they are not yet officially supported targets for ROCm.
-
-For a more detailed list of hardware support, please see [the following documentation](https://rocm.github.io/hardware.html).
-
-#### Supported CPUs
-As described above, GFX8 GPUs require PCIe 3.0 with PCIe atomics in order to run ROCm.
-In particular, the CPU and every active PCIe point between the CPU and GPU require support for PCIe 3.0 and PCIe atomics.
-The CPU root must indicate PCIe AtomicOp Completion capabilities and any intermediate switch must indicate PCIe AtomicOp Routing capabilities.
-
-Current CPUs which support PCIe Gen3 + PCIe Atomics are:
-
-  * AMD Ryzen CPUs;
-  * The CPUs in AMD Ryzen APUs;
-  * AMD Ryzen Threadripper CPUs
-  * AMD EPYC CPUs;  
-  * Intel Xeon E7 v3 or newer CPUs;
-  * Intel Xeon E5 v3 or newer CPUs; 
-  * Intel Xeon E3 v3 or newer CPUs;
-  * Intel Core i7 v4, Core i5 v4, Core i3 v4 or newer CPUs (i.e. Haswell family or newer).
-  * Some Ivy Bridge-E systems
-
-Beginning with ROCm 1.8, GFX9 GPUs (such as Vega 10) no longer require PCIe atomics.
-We have similarly opened up more options for number of PCIe lanes.
-GFX9 GPUs can now be run on CPUs without PCIe atomics and on older PCIe generations, such as PCIe 2.0.
-This is not supported on GPUs below GFX9, e.g. GFX8 cards in the Fiji and Polaris families.
-
-If you are using any PCIe switches in your system, please note that PCIe Atomics are only supported on some switches, such as Broadcom PLX.
-When you install your GPUs, make sure you install them in a PCIe 3.0 x16, x8, x4, or x1 slot attached either directly to the CPU's Root I/O controller or via a PCIe switch directly attached to the CPU's Root I/O controller.
-
-In our experience, many issues stem from trying to use consumer motherboards which provide physical x16 connectors that are electrically connected as e.g. PCIe 2.0 x4, PCIe slots connected via the Southbridge PCIe I/O controller, or PCIe slots connected through a PCIe switch that does
-not support PCIe atomics.
-
-If you attempt to run ROCm on a system without proper PCIe atomic support, you may see an error in the kernel log (`dmesg`):
-```
-kfd: skipped device 1002:7300, PCI rejects atomics
-```
-
-Experimental support for our Hawaii (GFX7) GPUs (Radeon R9 290, R9 390, FirePro W9100, S9150, S9170)
-does not require or take advantage of PCIe Atomics. However, we still recommend that you use a CPU
-from the list provided above for compatibility purposes.
-
-#### Not supported or limited support under ROCm 
-##### Limited support 
-
-* ROCm 2.6.x should support PCIe 2.0 enabled CPUs such as the AMD Opteron, Phenom, Phenom II, Athlon, Athlon X2, Athlon II and older Intel Xeon and Intel Core Architecture and Pentium CPUs. However, we have done very limited testing on these configurations, since our test farm has been catering to CPUs listed above. This is where we need community support. _If you find problems on such setups, please report these issues_.
-* Thunderbolt 1, 2, and 3 enabled breakout boxes should now be able to work with ROCm. Thunderbolt 1 and 2 are PCIe 2.0 based, and thus are only supported with GPUs that do not require PCIe 3.0 atomics (e.g. Vega 10). However, we have done no testing on this configuration and would need community support due to limited access to this type of equipment.
-* AMD "Carrizo" and "Bristol Ridge" APUs are enabled to run OpenCL, but do not yet support HCC, HIP, or our libraries built on top of these compilers and runtimes.
-  * As of ROCm 2.1, "Carrizo" and "Bristol Ridge" require the use of upstream kernel drivers.
-  * In addition, various "Carrizo" and "Bristol Ridge" platforms may not work due to OEM and ODM choices when it comes to key configurations parameters such as inclusion of the required CRAT tables and IOMMU configuration parameters in the system BIOS.
-  * Before purchasing such a system for ROCm, please verify that the BIOS provides an option for enabling IOMMUv2 and that the system BIOS properly exposes the correct CRAT table. Inquire with your vendor about the latter.
-* AMD "Raven Ridge" APUs are enabled to run OpenCL, but do not yet support HCC, HIP, or our libraries built on top of these compilers and runtimes.
-  * As of ROCm 2.1, "Raven Ridge" requires the use of upstream kernel drivers.
-  * In addition, various "Raven Ridge" platforms may not work due to OEM and ODM choices when it comes to key configurations parameters such as inclusion of the required CRAT tables and IOMMU configuration parameters in the system BIOS.
-  * Before purchasing such a system for ROCm, please verify that the BIOS provides an option for enabling IOMMUv2 and that the system BIOS properly exposes the correct CRAT table. Inquire with your vendor about the latter.
-  
-##### Not supported 
-
-* "Tonga", "Iceland", "Vega M", and "Vega 12" GPUs are not supported in ROCm 2.6.x
-* We do not support GFX8-class GPUs (Fiji, Polaris, etc.) on CPUs that do not have PCIe 3.0 with PCIe atomics.
-  * As such, we do not support AMD Carrizo and Kaveri APUs as hosts for such GPUs.
-  * Thunderbolt 1 and 2 enabled GPUs are not supported by GFX8 GPUs on ROCm. Thunderbolt 1 & 2 are based on PCIe 2.0.
-
-### New features and enhancements in ROCm 2.6
-
-#### ROCmInfo Enhancements
-
-ROCmInfo was extended to do the following: For ROCr API call errors including initialization determine if the error could be explained by:
-
-   * ROCk (driver) is not loaded / available
-   * User does not have membership in appropriate group - "video"
-   * If not above print the error string that is mapped to the returned error code
-   * If no error string is available, print the error code in hex
-
-#### [Thrust] Functional Support on Vega20
-
-ROCm2.6 contains the first official release of rocThrust and hipCUB. rocThrust is a port of thrust, a parallel algorithm library. hipCUB is a port of CUB, a reusable software component library. Thrust/CUB has been ported to the HIP/ROCm platform to use the rocPRIM library. The HIP ported library works on HIP/ROCm platforms.
-
-```
-Note: rocThrust and hipCUB library replaces [hip-thrust](https://github.com/ROCmSoftwarePlatform/thrust) , i.e. hip-thrust has been separated into two libraries, rocThrust and hipCUB. Existing hip-thrust users are encouraged to port their code to rocThrust and/or hipCUB. Hip-thrust will be removed from official distribution later this year.
-```
-
-#### MIGraph v0.3
-
-MIGraphX optimizer adds support to read models frozen from Tensorflow framework. Further details and an example usage can be found [here](https://github.com/ROCmSoftwarePlatform/AMDMIGraphX/wiki/Getting-started:-using-the-new-features-of-MIGraphX-0.3)
-
-### MIOpen 2.0
+#### rocRand Enhancements and Optimizations
 
 
-  * This release contains several new features including an immediate mode for selecting convolutions, bfloat16 support, new layers,  
-      modes, and algorithms.     
-  * MIOpenDriver, a tool for benchmarking and developing kernels is now shipped with MIOpen. BFloat16 now supported in HIP requires an     
-      updated rocBLAS as a GEMM backend.
-  * Immediate mode API now provides the ability to quickly obtain a convolution kernel.
-  * MIOpen now contains HIP source kernels and implements the ImplicitGEMM kernels. This is a new feature and is currently disabled by   
-      default. Use the environmental variable "MIOPEN_DEBUG_CONV_IMPLICIT_GEMM=1" to activation this feature. ImplicitGEMM requires an  
-      up to  date HIP version of at least 1.5.9211.     
-  * A new "loss" catagory of layers has been added, of which, CTC loss is the first. See the API reference for more details. 2.0 is the   
-      last release of active support for gfx803 architectures. In future releases, MIOpen will not actively debug and develop new features   
-      specifically for gfx803.
-  * System Find-Db in memory cache is disabled by default. Please see build instructions to enable this feature. Additional documentation  
-      can be found [here](https://rocmsoftwareplatform.github.io/MIOpen/doc/html/)
+  * Added support for new datatypes: uchar, ushort, half.
+  * Improved performance on "Vega 7nm" chips, such as on the Radeon Instinct MI50
+  *  mtgp32 uniform double performance changes due generation algorithm standardization. Better quality random numbers now generated with    30% decrease in performance
+  *  Up to 5% performance improvements for other algorithms
 
-### Bloat16 software support in rocBLAS/Tensile
+#### RAS
 
-Added mixed precision bfloat16/IEEE f32 to gemm_ex. The input and output matrices are bfloat16. All arithmetic is in IEEE f32.
+Added support for RAS on Radeon Instinct MI50, including:
 
-### AMD Infinity Fabric™ Link enablement
+  * Memory error detection
+  * Memory error detection counter
 
-The ability to connect four Radeon Instinct MI60 or Radeon Instinct MI50 boards in two hives or two Radeon Instinct MI60 or Radeon Instinct MI50 boards in four hives via AMD Infinity Fabric™ Link GPU interconnect technology has been added.
+#### ROCm-SMI enhancements
 
-### ROCm-smi features and bug fixes
-
-   * mGPU & Vendor check
-   * Fix clock printout if DPM is disabled
-   * Fix finding marketing info on CentOS
-   * Clarify some error messages
-
-### ROCm-smi-lib enhancements
-
-   * Documentation updates
-   * Improvements to *name_get functions
-
-### RCCL2 Enablement
-
-RCCL2 supports collectives intranode communication using PCIe, Infinity Fabric™, and pinned host memory, as well as internode communication using Ethernet (TCP/IP sockets) and Infiniband/RoCE (Infiniband Verbs). Note: For Infiniband/RoCE, RDMA is not currently supported.
-
-### rocFFT enhancements
-
-   * Added: Debian package with FFT test, benchmark, and sample programs
-   * Improved: hipFFT interfaces
-   * Improved: rocFFT CPU reference code, plan generation code and logging code
+Added ROCm-SMI CLI and LIB support for FW version, compute running processes, utilization rates, utilization counter, link error counter, and unique ID.
 
 Features and enhancements introduced in previous versions of ROCm can be found in [version_history.md](https://github.com/RadeonOpenCompute/ROCm/blob/master/version_history.md)
 
 
-### The latest ROCm platform - ROCm 2.6
+### The latest ROCm platform - ROCm 2.7
 
 The latest supported version of the drivers, tools, libraries and source code for the ROCm platform have been released and are available from the following GitHub repositories:
 
 * ROCm Core Components
-  - [ROCk Kernel Driver](https://github.com/RadeonOpenCompute/ROCK-Kernel-Driver/tree/roc-2.6.0)
-  - [ROCr Runtime](https://github.com/RadeonOpenCompute/ROCR-Runtime/tree/roc-2.6.0)
-  - [ROCt Thunk Interface](https://github.com/RadeonOpenCompute/ROCT-Thunk-Interface/tree/roc-2.6.0)
+  - [ROCk Kernel Driver](https://github.com/RadeonOpenCompute/ROCK-Kernel-Driver/tree/roc-2.7.0)
+  - [ROCr Runtime](https://github.com/RadeonOpenCompute/ROCR-Runtime/tree/roc-2.7.0)
+  - [ROCt Thunk Interface](https://github.com/RadeonOpenCompute/ROCT-Thunk-Interface/tree/roc-2.7.0)
 * ROCm Support Software
-  - [ROCm SMI](https://github.com/RadeonOpenCompute/ROC-smi/tree/roc-2.6.0)
-  - [ROCm cmake](https://github.com/RadeonOpenCompute/rocm-cmake/tree/ac45c6e2)
-  - [rocminfo](https://github.com/RadeonOpenCompute/rocminfo/tree/d34b716a)
-  - [ROCm Bandwidth Test](https://github.com/RadeonOpenCompute/rocm_bandwidth_test/tree/roc-2.6.0)
+  - [ROCm SMI](https://github.com/RadeonOpenCompute/ROC-smi/tree/roc-2.7.0)
+  - [ROCm cmake](https://github.com/RadeonOpenCompute/rocm-cmake/tree/master-rocm-2.7)
+  - [rocminfo](https://github.com/RadeonOpenCompute/rocminfo/tree/roc-2.7.0)
+  - [ROCm Bandwidth Test](https://github.com/RadeonOpenCompute/rocm_bandwidth_test/tree/roc-2.7.0)
 * ROCm Development Tools
-  - [HCC compiler](https://github.com/RadeonOpenCompute/hcc/tree/roc-2.6.0)
-  - [HIP](https://github.com/ROCm-Developer-Tools/HIP/tree/roc-2.6.0)
-  - [ROCm Device Libraries](https://github.com/RadeonOpenCompute/ROCm-Device-Libs/tree/roc-2.6.0)
+  - [HCC compiler](https://github.com/RadeonOpenCompute/hcc/tree/roc-hcc-2.7.0)
+  - [HIP](https://github.com/ROCm-Developer-Tools/HIP/tree/roc-2.7.0)
+  - [ROCm Device Libraries](https://github.com/RadeonOpenCompute/ROCm-Device-Libs/tree/roc-hcc-2.7.0)
   - ROCm OpenCL, which is created from the following components:
-    - [ROCm OpenCL Runtime](http://github.com/RadeonOpenCompute/ROCm-OpenCL-Runtime/tree/roc-2.6.0)
-    - [ROCm OpenCL Driver](http://github.com/RadeonOpenCompute/ROCm-OpenCL-Driver/tree/roc-2.6.0)
+    - [ROCm OpenCL Runtime](http://github.com/RadeonOpenCompute/ROCm-OpenCL-Runtime/tree/roc-2.7.0)
+    - [ROCm OpenCL Driver](http://github.com/RadeonOpenCompute/ROCm-OpenCL-Driver/tree/roc-2.7.0)
     - The ROCm OpenCL compiler, which is created from the following components:
-      - [ROCm LLVM OCL](http://github.com/RadeonOpenCompute/llvm/tree/roc-ocl-2.6.0)
-      -[ROCm LLVM HCC](http://github.com/RadeonOpenCompute/llvm/tree/roc-hcc-2.6.0)
-      - [ROCm Clang](http://github.com/RadeonOpenCompute/clang/tree/roc-2.6.0)
-      - [ROCm lld OCL](http://github.com/RadeonOpenCompute/lld/tree/roc-ocl-2.6.0)
-      - [ROCm lld HCC](http://github.com/RadeonOpenCompute/lld/tree/roc-hcc-2.6.0)
-  - [ROCm Device Libraries](https://github.com/RadeonOpenCompute/ROCm-Device-Libs/tree/roc-2.6.0)
-  - [ROCM Clang-OCL Kernel Compiler](https://github.com/RadeonOpenCompute/clang-ocl/tree/roc-2.6.0)
-  - [Asynchronous Task and Memory Interface (ATMI)](https://github.com/RadeonOpenCompute/atmi/tree/4dd14ad8)
-  - [ROCr Debug Agent](https://github.com/ROCm-Developer-Tools/rocr_debug_agent/tree/roc-2.6.0)
-  - [ROCm Code Object Manager](https://github.com/RadeonOpenCompute/ROCm-CompilerSupport/tree/roc-2.6.0)
+      - [ROCm LLVM OCL](http://github.com/RadeonOpenCompute/llvm/tree/roc-ocl-2.7.0)
+      -[ROCm LLVM HCC](http://github.com/RadeonOpenCompute/llvm/tree/roc-hcc-2.7.0)
+      - [ROCm Clang](http://github.com/RadeonOpenCompute/clang/tree/roc-2.7.0)
+      - [ROCm lld OCL](http://github.com/RadeonOpenCompute/lld/tree/roc-ocl-2.7.0)
+      - [ROCm lld HCC](http://github.com/RadeonOpenCompute/lld/tree/roc-hcc-2.7.0)
+  - [ROCm Device Libraries](https://github.com/RadeonOpenCompute/ROCm-Device-Libs/tree/roc-hcc-2.7.0)
+  - [ROCM Clang-OCL Kernel Compiler](https://github.com/RadeonOpenCompute/clang-ocl/tree/roc-2.7.0)
+  - [Asynchronous Task and Memory Interface (ATMI)](https://github.com/RadeonOpenCompute/atmi/tree/rocm_2.7.0)
+  - [ROCr Debug Agent](https://github.com/ROCm-Developer-Tools/rocr_debug_agent/tree/roc-2.7.0)
+  - [ROCm Code Object Manager](https://github.com/RadeonOpenCompute/ROCm-CompilerSupport/tree/roc-2.7.0)
   - [ROC Profiler](https://github.com/ROCm-Developer-Tools/rocprofiler/tree/roc-2.6.x)
-  - [ROC Tracer](https://github.com/ROCm-Developer-Tools/roctracer/tree/roc-2.6.x)
+  - [ROC Tracer](https://github.com/ROCm-Developer-Tools/roctracer/tree/roc-2.7.x)
   - [Radeon Compute Profiler](https://github.com/GPUOpen-Tools/RCP/tree/3a49405)
   - Example Applications:
     - [HCC Examples](https://github.com/ROCm-Developer-Tools/HCC-Example-Application/tree/ffd65333)
-    - [HIP Examples](https://github.com/ROCm-Developer-Tools/HIP-Examples/tree/roc-2.6.0)
+    - [HIP Examples](https://github.com/ROCm-Developer-Tools/HIP-Examples/tree/roc-2.7.0)
 * ROCm Libraries
-  - [rocBLAS](https://github.com/ROCmSoftwarePlatform/rocBLAS/tree/master-rocm-2.6)
-  - [hipBLAS](https://github.com/ROCmSoftwarePlatform/hipBLAS/tree/master-rocm-2.6)
-  - [rocFFT](https://github.com/ROCmSoftwarePlatform/rocFFT/tree/master-rocm-2.6)
-  - [rocRAND](https://github.com/ROCmSoftwarePlatform/rocRAND/tree/master-rocm-2.6)
-  - [rocSPARSE](https://github.com/ROCmSoftwarePlatform/rocSPARSE/tree/master-rocm-2.6)
-  - [hipSPARSE](https://github.com/ROCmSoftwarePlatform/hipSPARSE/tree/master-rocm-2.6)
-  - [rocALUTION](https://github.com/ROCmSoftwarePlatform/rocALUTION/tree/master-rocm-2.6)
+  - [rocBLAS](https://github.com/ROCmSoftwarePlatform/rocBLAS/tree/master-rocm-2.7)
+  - [hipBLAS](https://github.com/ROCmSoftwarePlatform/hipBLAS/tree/master-rocm-2.7)
+  - [rocFFT](https://github.com/ROCmSoftwarePlatform/rocFFT/tree/master-rocm-2.7)
+  - [rocRAND](https://github.com/ROCmSoftwarePlatform/rocRAND/tree/master-rocm-2.7)
+  - [rocSPARSE](https://github.com/ROCmSoftwarePlatform/rocSPARSE/tree/master-rocm-2.7)
+  - [hipSPARSE](https://github.com/ROCmSoftwarePlatform/hipSPARSE/tree/master-rocm-2.7)
+  - [rocALUTION](https://github.com/ROCmSoftwarePlatform/rocALUTION/tree/master-rocm-2.7)
   - [MIOpenGEMM](https://github.com/ROCmSoftwarePlatform/MIOpenGEMM/tree/9547fb9e)
-  - [MIOpen](https://github.com/ROCmSoftwarePlatform/MIOpen/tree/roc-2.6.0)
-  - [HIP Thrust](https://github.com/ROCmSoftwarePlatform/Thrust/tree/2.6.0)
-  - [ROCm SMI Lib](https://github.com/RadeonOpenCompute/rocm_smi_lib/tree/roc-2.6.0)
-  - [RCCL](https://github.com/ROCmSoftwarePlatform/rccl/tree/master-rocm-2.6)
+  - [MIOpen](https://github.com/ROCmSoftwarePlatform/MIOpen/tree/roc-2.7.0)
+  - [rocThrust](https://github.com/ROCmSoftwarePlatform/rocThrust/tree/master-rocm-2.7)
+  - [ROCm SMI Lib](https://github.com/RadeonOpenCompute/rocm_smi_lib/tree/roc-2.7.0)
+  - [RCCL](https://github.com/ROCmSoftwarePlatform/rccl/tree/master-rocm-2.7)
   - [MIVisionX](https://github.com/GPUOpen-ProfessionalCompute-Libraries/MIVisionX/tree/1.3.0)
-  - [HIP Thrust](https://github.com/ROCmSoftwarePlatform/Thrust/tree/2.6.0)
-  - [rocThrust](https://github.com/ROCmSoftwarePlatform/rocThrust/tree/master-rocm-2.6)
-  - [hipCUB](https://github.com/ROCmSoftwarePlatform/hipCUB/tree/2.6.0)
+  - [hipCUB](https://github.com/ROCmSoftwarePlatform/hipCUB/tree/2.7)
+
+
+#### Hardware Support
+
+ROCm is focused on using AMD GPUs to accelerate computational tasks such
+as machine learning, engineering workloads, and scientific computing. In
+order to focus our development efforts on these domains of interest,
+ROCm supports a targeted set of hardware configurations which are
+detailed further in this section.
+
+#### Supported GPUs
+
+Because the ROCm Platform has a focus on particular computational
+domains, we offer official support for a selection of AMD GPUs that are
+designed to offer good performance and price in these domains.
+
+ROCm officially supports AMD GPUs that use following chips:
+
+-  GFX8 GPUs
+
+   * “Fiji” chips, such as on the AMD Radeon R9 Fury X and Radeon
+      Instinct MI8
+   *  “Polaris 10” chips, such as on the AMD Radeon RX 580 and Radeon
+      Instinct MI6
+   *  “Polaris 11” chips, such as on the AMD Radeon RX 570 and Radeon
+      Pro WX 4100
+   *  “Polaris 12” chips, such as on the AMD Radeon RX 550 and Radeon RX
+      540
+
+-  GFX9 GPUs
+
+   *  “Vega 10” chips, such as on the AMD Radeon RX Vega 64 and Radeon
+      Instinct MI25
+   *  “Vega 7nm” chips, such as on the Radeon Instinct MI50, Radeon Instinct MI60 or AMD Radeon VII
+
+ROCm is a collection of software ranging from drivers and runtimes to
+libraries and developer tools. Some of this software may work with more
+GPUs than the “officially supported” list above, though AMD does not
+make any official claims of support for these devices on the ROCm
+software platform. The following list of GPUs are enabled in the ROCm
+software, though full support is not guaranteed:
+
+
+- GFX8 GPUs 
+   *  “Polaris 11” chips, such as on the AMD Radeon RX 570 and Radeon
+      Pro WX 4100
+   *  “Polaris 12” chips, such as on the AMD Radeon RX 550 and Radeon RX
+      540
+
+
+-  GFX7 GPUs
+
+   *  “Hawaii” chips, such as the AMD Radeon R9 390X and FirePro W9100
+
+As described in the next section, GFX8 GPUs require PCI Express 3.0
+(PCIe 3.0) with support for PCIe atomics. This requires both CPU and
+motherboard support. GFX9 GPUs, by default, also require PCIe 3.0 with
+support for PCIe atomics, but they can operate in most cases without
+this capability.
+
+The integrated GPUs in AMD APUs are not officially
+supported targets for ROCm. As descried [below](https://github.com/RadeonOpenCompute/ROCm#limited-support), “Carrizo”, “Bristol
+Ridge”, and “Raven Ridge” APUs are enabled in our upstream drivers and
+the ROCm OpenCL runtime. However, they are not enabled in our HCC or HIP
+runtimes, and may not work due to motherboard or OEM hardware
+limitations. As such, they are not yet officially supported targets for
+ROCm.
+
+For a more detailed list of hardware support, please see [the following documentation](https://rocm.github.io/hardware.html).
+
+Supported CPUs
+^^^^^^^^^^^^^^
+
+As described above, GFX8 GPUs require PCIe 3.0 with PCIe atomics in
+order to run ROCm. In particular, the CPU and every active PCIe point
+between the CPU and GPU require support for PCIe 3.0 and PCIe atomics.
+The CPU root must indicate PCIe AtomicOp Completion capabilities and any
+intermediate switch must indicate PCIe AtomicOp Routing capabilities.
+
+Current CPUs which support PCIe Gen3 + PCIe Atomics are:
+
+-  AMD Ryzen CPUs;
+-  The CPUs in AMD Ryzen APUs;
+-  AMD Ryzen Threadripper CPUs
+-  AMD EPYC CPUs;
+-  Intel Xeon E7 v3 or newer CPUs;
+-  Intel Xeon E5 v3 or newer CPUs;
+-  Intel Xeon E3 v3 or newer CPUs;
+-  Intel Core i7 v4, Core i5 v4, Core i3 v4 or newer CPUs (i.e. Haswell
+   family or newer).
+-  Some Ivy Bridge-E systems
+
+Beginning with ROCm 1.8, GFX9 GPUs (such as Vega 10) no longer require
+PCIe atomics. We have similarly opened up more options for number of
+PCIe lanes. GFX9 GPUs can now be run on CPUs without PCIe atomics and on
+older PCIe generations, such as PCIe 2.0. This is not supported on GPUs
+below GFX9, e.g. GFX8 cards in the Fiji and Polaris families.
+
+If you are using any PCIe switches in your system, please note that PCIe
+Atomics are only supported on some switches, such as Broadcom PLX. When
+you install your GPUs, make sure you install them in a PCIe 3.0 x16, x8,
+x4, or x1 slot attached either directly to the CPU’s Root I/O controller
+or via a PCIe switch directly attached to the CPU’s Root I/O controller.
+
+In our experience, many issues stem from trying to use consumer
+motherboards which provide physical x16 connectors that are electrically
+connected as e.g. PCIe 2.0 x4, PCIe slots connected via the Southbridge
+PCIe I/O controller, or PCIe slots connected through a PCIe switch that
+does not support PCIe atomics.
+
+If you attempt to run ROCm on a system without proper PCIe atomic
+support, you may see an error in the kernel log (``dmesg``):
+
+::
+
+   kfd: skipped device 1002:7300, PCI rejects atomics
+
+Experimental support for our Hawaii (GFX7) GPUs (Radeon R9 290, R9 390,
+FirePro W9100, S9150, S9170) does not require or take advantage of PCIe
+Atomics. However, we still recommend that you use a CPU from the list
+provided above for compatibility purposes.
+
+#### Not supported or limited support under ROCm
+
+#### Limited support
+
+
+-  ROCm 2.7.x should support PCIe 2.0 enabled CPUs such as the AMD
+   Opteron, Phenom, Phenom II, Athlon, Athlon X2, Athlon II and older
+   Intel Xeon and Intel Core Architecture and Pentium CPUs. However, we
+   have done very limited testing on these configurations, since our
+   test farm has been catering to CPUs listed above. This is where we
+   need community support. *If you find problems on such setups, please
+   report these issues*.
+-  Thunderbolt 1, 2, and 3 enabled breakout boxes should now be able to
+   work with ROCm. Thunderbolt 1 and 2 are PCIe 2.0 based, and thus are
+   only supported with GPUs that do not require PCIe 3.0 atomics
+   (e.g. Vega 10). However, we have done no testing on this
+   configuration and would need community support due to limited access
+   to this type of equipment.
+-  AMD “Carrizo” and “Bristol Ridge” APUs are enabled to run OpenCL, but
+   do not yet support HCC, HIP, or our libraries built on top of these
+   compilers and runtimes.
+
+   *  As of ROCm 2.1, “Carrizo” and “Bristol Ridge” require the use of
+      upstream kernel drivers.
+   *  In addition, various “Carrizo” and “Bristol Ridge” platforms may
+      not work due to OEM and ODM choices when it comes to key
+      configurations parameters such as inclusion of the required CRAT
+      tables and IOMMU configuration parameters in the system BIOS.
+   *  Before purchasing such a system for ROCm, please verify that the
+      BIOS provides an option for enabling IOMMUv2 and that the system
+      BIOS properly exposes the correct CRAT table. Inquire with your
+      vendor about the latter.
+
+-  AMD “Raven Ridge” APUs are enabled to run OpenCL, but do not yet
+   support HCC, HIP, or our libraries built on top of these compilers
+   and runtimes.
+
+   *  As of ROCm 2.1, “Raven Ridge” requires the use of upstream kernel
+      drivers.
+   *  In addition, various “Raven Ridge” platforms may not work due to
+      OEM and ODM choices when it comes to key configurations parameters
+      such as inclusion of the required CRAT tables and IOMMU
+      configuration parameters in the system BIOS.
+   *  Before purchasing such a system for ROCm, please verify that the
+      BIOS provides an option for enabling IOMMUv2 and that the system
+      BIOS properly exposes the correct CRAT table. Inquire with your
+      vendor about the latter.
+
+#### Not supported
+
+
+-  “Tonga”, “Iceland”, “Vega M”, and “Vega 12” GPUs are not supported in
+   ROCm 2.7.x
+-  We do not support GFX8-class GPUs (Fiji, Polaris, etc.) on CPUs that
+   do not have PCIe 3.0 with PCIe atomics.
+
+   -  As such, we do not support AMD Carrizo and Kaveri APUs as hosts for
+      such GPUs.
+   -  Thunderbolt 1 and 2 enabled GPUs are not supported by GFX8 GPUs on
+      ROCm. Thunderbolt 1 & 2 are based on PCIe 2.0.
+
 
 #### Supported Operating Systems - New operating systems available
 
-The ROCm 2.6.x platform supports the following operating systems:
+The ROCm 2.7.x platform supports the following operating systems:
 
- * Ubuntu 16.04.x and 18.04.x (Version 16.04.3 and newer or kernels 4.13 and newer)
- * CentOS 7.4, 7.5, and 7.6 (Using devtoolset-7 runtime support)
- * RHEL 7.4, 7.5, and 7.6 (Using devtoolset-7 runtime support)
+-  Ubuntu 16.04.5(Kernel 4.15) and 18.04.2(Kernel 4.18)
+-  CentOS 7.6 (Using devtoolset-7 runtime support)
+-  RHEL 7.6 (Using devtoolset-7 runtime support)
 
 #### ROCm support in upstream Linux kernels
 
-As of ROCm 1.9.0, the ROCm user-level software is compatible with the AMD drivers in certain upstream Linux kernels.
-As such, users have the option of either using the ROCK kernel driver that are part of AMD's ROCm repositories or using the upstream driver and only installing ROCm user-level utilities from AMD's ROCm repositories.
 
-These releases of the upstream Linux kernel support the following GPUs in ROCm:
- * 4.17: Fiji, Polaris 10, Polaris 11
- * 4.18: Fiji, Polaris 10, Polaris 11, Vega10
- * 4.20: Fiji, Polaris 10, Polaris 11, Vega10, Vega 7nm
+As of ROCm 1.9.0, the ROCm user-level software is compatible with the
+AMD drivers in certain upstream Linux kernels. As such, users have the
+option of either using the ROCK kernel driver that are part of AMD’s
+ROCm repositories or using the upstream driver and only installing ROCm
+user-level utilities from AMD’s ROCm repositories.
 
-The upstream driver may be useful for running ROCm software on systems that are not compatible with the kernel driver available in AMD's repositories.
-For users that have the option of using either AMD's or the upstreamed driver, there are various tradeoffs to take into consideration:
+These releases of the upstream Linux kernel support the following GPUs
+in ROCm:
+
+-  4.17: Fiji, Polaris 10, Polaris 11
+-  4.18: Fiji, Polaris 10, Polaris 11, Vega10
+-  4.20: Fiji, Polaris 10, Polaris 11, Vega10, Vega 7nm
+
+The upstream driver may be useful for running ROCm software on systems
+that are not compatible with the kernel driver available in AMD’s
+repositories. For users that have the option of using either AMD’s or
+the upstreamed driver, there are various tradeoffs to take into
+consideration:
 
 |   | Using AMD's `rock-dkms` package | Using the upstream kernel driver |
 | ---- | ------------------------------------------------------------| ----- |
@@ -282,9 +337,11 @@ For users that have the option of using either AMD's or the upstreamed driver, t
 
 ### Installing from AMD ROCm repositories
 
-AMD hosts both [Debian](http://repo.radeon.com/rocm/apt/debian/) and [RPM](http://repo.radeon.com/rocm/yum/rpm/) repositories for the ROCm 2.6.x packages at this time.
+AMD hosts both [Debian](http://repo.radeon.com/rocm/apt/debian/) and [RPM](http://repo.radeon.com/rocm/yum/rpm/) repositories for the ROCm 2.7.x packages at this time.
 
 The packages in the Debian repository have been signed to ensure package integrity.
+
+
 
 #### ROCm Binary Package Structure
 
@@ -326,7 +383,6 @@ The packages for each of the major ROCm components are:
   - rocALUTION: `rocalution:`
   - MIOpenGEMM: `miopengemm`
   - MIOpen: `MIOpen-HIP` (for the HIP version), `MIOpen-OpenCL` (for the OpenCL version)
-  - HIP Thrust: `thrust` (on RHEL/CentOS), `hip-thrust` (on Ubuntu)
   - ROCm SMI Lib: `rocm_smi_lib64`
   - RCCL: `rccl`
   - MIVisionX: `mivisionx`
@@ -343,33 +399,36 @@ Finally, the `rocm-libs` meta-package will install some (but not all) of the lib
 The chain of software installed by these meta-packages is illustrated below
 
 ```
-rocm-dkms
- |-- rock-dkms
- \-- rocm-dev
-      |--hsa-rocr-dev
-      |--hsa-ext-rocr-dev
-      |--rocm-device-libs
-      |--rocm-utils
-          |-- rocminfo
-          |-- rocm-cmake
-          \-- rocm-clang-ocl # This will cause OpenCL to be installed
-      |--hcc
-      |--hip_base
-      |--hip_doc
-      |--hip_hcc
-      |--hip_samples
-      |--rocm-smi
-      |--hsakmt-roct
-      |--hsakmt-roct-dev
-      |--hsa-amd-aqlprofile
-      |--comgr
-      \--rocr_debug_agent
-
-rocm-libs
- |-- rocblas
- |-- rocfft
- |-- rocrand
- \-- hipblas
+ rocm-dkms
+    |-- rock-dkms
+    \-- rocm-dev
+         |--hsa-rocr-dev
+         |--hsa-ext-rocr-dev
+         |--hsakmt-roct
+         |--hsakmt-roct-dev
+         |--rocm-cmake
+         |--rocm-device-libs
+         |--hcc
+         |--hip_base
+         |--hip_doc
+         |--hip_hcc
+         |--hip_samples
+         |--rocm-smi
+         |--hsa-amd-aqlprofile
+         |--comgr
+         |--rocr_debug_agent
+         |--rocm-utils
+             |-- rocminfo
+             \-- rocm-clang-ocl # This will cause OpenCL to be installed
+        
+   rocm-libs
+    |--rocalution
+    |--hipblas
+    |--rocblas
+    |--rocfft
+    |--rocrand
+    |--hipsparse
+    \--rocsparse
 ```
 
 These meta-packages are not required but may be useful to make it easier to install ROCm on most systems.
@@ -465,7 +524,7 @@ If you have an [install issue](https://rocm.github.io/install_issues.html) pleas
 
 Some users may want to install a subset of the full ROCm installation.
 In particular, if you are trying to install on a system with a limited amount of storage space, or which will only run a small collection of known applications, you may want to install only the packages that are required to run OpenCL applications.
-To do that, you can run the following installation command **instead** of the command to install `rocm-dkms`.
+To do that, you can run the following installation command instead of the command to install `rocm-dkms`.
 
 ```shell
 sudo apt-get install dkms rock-dkms rocm-opencl-dev
@@ -505,7 +564,7 @@ sudo apt install rocm-dev
 echo 'SUBSYSTEM=="kfd", KERNEL=="kfd", TAG+="uaccess", GROUP="video"' | sudo tee /etc/udev/rules.d/70-kfd.rules
 ```
 
-#### CentOS/RHEL 7 (7.4, 7.5, 7.6) Support
+#### CentOS/RHEL 7 (7.6) Support
 
 The following directions show how to install ROCm on supported RPM-based systems such as CentOS 7.6.
 These directions may not work as written on unsupported RPM-based distributions.
@@ -628,7 +687,7 @@ If you have an [install issue](https://rocm.github.io/install_issues.html) pleas
 
 Some users may want to install a subset of the full ROCm installation.
 In particular, if you are trying to install on a system with a limited amount of storage space, or which will only run a small collection of known applications, you may want to install only the packages that are required to run OpenCL applications.
-To do that, you can run the following installation command **instead** of the command to install `rocm-dkms`.
+To do that, you can run the following installation command instead of the command to install `rocm-dkms`.
 
 ```shell
 sudo yum install rock-dkms rocm-opencl-devel
@@ -642,7 +701,7 @@ To do this, compile all applications after running this command:
 ```shell
 scl enable devtoolset-7 bash
 ```
-##### How to uninstall ROCm from CentOS/RHEL 7.4, 7.5 and 7.6
+##### How to uninstall ROCm from CentOS/RHEL 7.6
 
 To uninstall the ROCm packages installed by the above directions, you can execute:
 
@@ -677,21 +736,16 @@ echo 'SUBSYSTEM=="kfd", KERNEL=="kfd", TAG+="uaccess", GROUP="video"' | sudo tee
 
 ### Known issues / workarounds
 
-#### Tensor flow
+#### rocprofiler --hiptrace and --hsatrace fails to load roctracer library
 
-Observed memory access fault while running SAGAN TensorFlow model in Polaris based ASIC
+In ROCm 2.7, rocprofiler --hiptrace and --hsatrace fails to load roctracer library.
+The workaround is to create two links under '/opt/rocm': $ ln -s /opt/rocm/roctracer/lib/libroctracer64.so /opt/rocm/rocprofiler/lib/libroctracer64.so $ ln -s /opt/rocm/roctracer/tool/libtracer_tool.so /opt/rocm/rocprofiler/tool/libtracer_tool.so
 
-#### Radeon Instinct MI50, MI60
+#### rocFFT unit tests - memory access fault
 
-PU reset is not currently supported on Radeon Instinct MI50, MI60, in single card configurations or with boards connected with AMD Infinity Fabric&#x2122; Link GPU interconnect technology.  Workaround is to reboot the system.
 
-#### Gromacs
+Known failure with some power-of-2 size transforms in 1D real FFTs. This issue has been fixed in master branch of public rocFFT repo: https://github.com/ROCmSoftwarePlatform/rocFFT
 
-There are known failures with a few tests on  Gromacs on CentOS
-
-#### HIP sample
-
-HIP sample test fails at module_api_global with a segmentation fault
 
 ### Closed source components
 
@@ -707,7 +761,7 @@ future. These components are made available in the following packages:
 ROCm is built from open source software.
 As such, it is possible to make modifications to the various components of ROCm by downloading the source code, making modifications to it, and rebuilding the components.
 The source code for ROCm components can be cloned from each of the GitHub repositories using git.
-In order to make it easier to download the correct versions of each of these tools, this ROCm repository contains a [repo](https://gerrit.googlesource.com/git-repo/) manifest file, [default.xml](default.xml).
+In order to make it easier to download the correct versions of each of these tools, this ROCm repository contains a [repo](https://gerrit.googlesource.com/git-repo/) manifest file, [default.xml](https://github.com/RadeonOpenCompute/ROCm/blob/master/default.xml).
 Interested users can thus use this manifest file to download the source code for all of the ROCm software.
 
 #### Installing repo
@@ -730,7 +784,7 @@ If you chose a directory other than `~/bin/` to install `repo`, you should use t
 ```shell
 mkdir -p ~/ROCm/
 cd ~/ROCm/
-~/bin/repo init -u https://github.com/RadeonOpenCompute/ROCm.git -b roc-2.6.0
+~/bin/repo init -u https://github.com/RadeonOpenCompute/ROCm.git -b roc-2.7.0
 repo sync
 ```
 
@@ -746,6 +800,9 @@ That said, AMD also offers [a project](https://github.com/RadeonOpenCompute/Expe
 The scripts here may be useful for anyone looking to build ROCm components.
 
 ### Deprecation Notice - HCC 
+
+#### HCC
+
 AMD is deprecating HCC to put more focus on HIP development and on
 other languages supporting heterogeneous compute.  We will no longer
 develop any new feature in HCC and we will stop maintaining HCC after
@@ -755,6 +812,17 @@ to transition it to other languages supported by AMD, such as HIP or
 OpenCL.  HIP and hc language share the same compiler technology, so
 many hc kernel language features (including inline assembly) are also
 available through the HIP compilation path.
+
+#### hipThrust
+
+hip-thrust has been removed in ROCm2.7.
+
+#### Final notes
+
+-  OpenCL Runtime and Compiler will be submitted to the Khronos Group
+   for conformance testing prior to its final release.
+
+
 
 ### Final notes
 * OpenCL Runtime and Compiler will be submitted to the Khronos Group for conformance testing prior to its final release.
