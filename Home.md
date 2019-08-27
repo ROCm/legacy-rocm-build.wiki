@@ -3,7 +3,7 @@ The ROCm Platform brings a rich foundation to advanced computing by seamlessly i
 This software enables the high-performance operation of AMD GPUs for computationally oriented tasks in the Linux operating system.
 Please refer ROCm Documentation [here](https://rocm-documentation.readthedocs.io/en/latest/)
 
-### Current ROCm Version: 2.7
+### Current ROCm Version: 2.7.1
 
 - [Hotfix release ROCm 2.7.1](#hotfix-release-rocm-2.7.1)
 - [New features and enhancements in ROCm 2.7](#new-features-and-enhancements-in-rocm-26)
@@ -34,15 +34,14 @@ This release is a hotfix release for ROCm release 2.7.1, and addresses the defec
 #### Defect fixed in ROCm 2.7.1
 
 
-####rocprofiler --hiptrace and --hsatrace fails to load roctracer library
+#### rocprofiler --hiptrace and --hsatrace fails to load roctracer library
 
 In ROCm 2.7.1, rocprofiler --hiptrace and --hsatrace fails to load roctracer library defect has been fixed.
 To generate traces, please provide directory path also using the parameter: -d <$directoryPath> for ex:
 
- ::
-
+```shell
  /opt/rocm/bin/rocprof  --hsa-trace -d $PWD/traces /opt/rocm/hip/samples/0_Intro/bit_extract/bit_extract
-
+```
 
 All traces and results will be saved under $PWD/traces path
 
@@ -59,13 +58,13 @@ To use rocprofiler features, the following steps need to be completed before usi
 
 Ubuntu 16.04 or Ubuntu 18.04:
 
- ::
-
+ ```shell
  sudo apt install roctracer-dev
 
  CentOS/RHEL 7.6:
 
  sudo yum install roctracer-dev
+```
 
 #### Step-2: Add /opt/rocm/roctracer/lib to LD_LIBRARY_PATH
 
@@ -220,7 +219,7 @@ ROCm.
 
 For a more detailed list of hardware support, please see [the following documentation](https://rocm.github.io/hardware.html).
 
-####Supported CPUs
+#### Supported CPUs
 
 As described above, GFX8 GPUs require PCIe 3.0 with PCIe atomics in
 order to run ROCm. In particular, the CPU and every active PCIe point
