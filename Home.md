@@ -5,7 +5,7 @@ Please refer ROCm Documentation [here](https://rocm-documentation.readthedocs.io
 
 ### Current ROCm Version: 2.7
 
- 
+- [Hotfix release ROCm 2.7.1](#hotfix-release-rocm-2.7.1)
 - [New features and enhancements in ROCm 2.7](#new-features-and-enhancements-in-rocm-26)
 - [The latest ROCm platform - ROCm 2.7](#the-latest-rocm-platform---rocm-260)
 - [Hardware Support](#hardware-support)
@@ -26,6 +26,48 @@ Please refer ROCm Documentation [here](https://rocm-documentation.readthedocs.io
   * [Building the ROCm source code](#building-the-rocm-source-code)
 - [Deprecation Notice](#deprecation-notice)
 - [Final notes](#final-notes)
+
+#### Hotfix release ROCm 2.7.1
+
+This release is a hotfix release for ROCm release 2.7.1, and addresses the defect mentioned below. The features and enhancements as mentioned in [ROCm 2.7](https://rocm-documentation.readthedocs.io/en/latest/Current_Release_Notes/Current-Release-Notes.html#new-features-and-enhancements-in-rocm-2-7) remain relevant to ROCm release 2.7.1 as well.
+
+#### Defect fixed in ROCm 2.7.1
+
+
+####rocprofiler --hiptrace and --hsatrace fails to load roctracer library
+
+In ROCm 2.7.1, rocprofiler --hiptrace and --hsatrace fails to load roctracer library defect has been fixed.
+To generate traces, please provide directory path also using the parameter: -d <$directoryPath> for ex:
+
+ ::
+
+ /opt/rocm/bin/rocprof  --hsa-trace -d $PWD/traces /opt/rocm/hip/samples/0_Intro/bit_extract/bit_extract
+
+
+All traces and results will be saved under $PWD/traces path
+
+#### Upgrading from ROCm 2.7 to 2.7.1
+
+
+To upgrade, please remove 2.7 completely as specified [here](https://github.com/RadeonOpenCompute/ROCm/blob/master/README.md#how-to-uninstall-from-ubuntu-1604-or-Ubuntu-1804) or [here](https://github.com/RadeonOpenCompute/ROCm/blob/master/README.md#how-to-uninstall-rocm-from-centosrhel-76), and install 2.7.1 as per instructions [here](https://github.com/RadeonOpenCompute/ROCm/blob/master/README.md#installing-from-amd-rocm-repositories).
+
+#### Other notes
+
+To use rocprofiler features, the following steps need to be completed before using rocprofiler:
+
+#### Step-1: Install roctracer
+
+Ubuntu 16.04 or Ubuntu 18.04:
+
+ ::
+
+ sudo apt install roctracer-dev
+
+ CentOS/RHEL 7.6:
+
+ sudo yum install roctracer-dev
+
+#### Step-2: Add /opt/rocm/roctracer/lib to LD_LIBRARY_PATH
 
 
 ### New features and enhancements in ROCm 2.7
@@ -103,11 +145,11 @@ The latest supported version of the drivers, tools, libraries and source code fo
   - [rocALUTION](https://github.com/ROCmSoftwarePlatform/rocALUTION/tree/master-rocm-2.7)
   - [MIOpenGEMM](https://github.com/ROCmSoftwarePlatform/MIOpenGEMM/tree/9547fb9e)
   - [MIOpen](https://github.com/ROCmSoftwarePlatform/MIOpen/tree/roc-2.7.0)
-  - [rocThrust](https://github.com/ROCmSoftwarePlatform/rocThrust/tree/master-rocm-2.7)
+  - [rocThrust](https://github.com/ROCmSoftwarePlatform/rocThrust/tree/rocm-2.7)
   - [ROCm SMI Lib](https://github.com/RadeonOpenCompute/rocm_smi_lib/tree/roc-2.7.0)
   - [RCCL](https://github.com/ROCmSoftwarePlatform/rccl/tree/master-rocm-2.7)
   - [MIVisionX](https://github.com/GPUOpen-ProfessionalCompute-Libraries/MIVisionX/tree/1.3.0)
-  - [hipCUB](https://github.com/ROCmSoftwarePlatform/hipCUB/tree/2.7)
+  - [hipCUB](https://github.com/ROCmSoftwarePlatform/hipCUB/tree/rocm-2.7)
 
 
 #### Hardware Support
@@ -574,7 +616,7 @@ Support for CentOS/RHEL 7 was added in ROCm 1.8, but ROCm requires a special
 runtime environment provided by the RHEL Software Collections and additional
 dkms support packages to properly install and run.
 
-##### Preparing RHEL 7 (7.4, 7.5, 7.6) for installation
+##### Preparing RHEL 7 (7.6) for installation
 
 RHEL is a subscription-based operating system, and you must enable several external
 repositories to enable installation of the devtoolset-7 environment and the DKMS
