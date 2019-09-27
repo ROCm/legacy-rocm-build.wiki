@@ -3,8 +3,9 @@ The ROCm Platform brings a rich foundation to advanced computing by seamlessly i
 This software enables the high-performance operation of AMD GPUs for computationally oriented tasks in the Linux operating system.
 Please refer ROCm Documentation [here](https://rocm-documentation.readthedocs.io/en/latest/)
 
-### Current ROCm Version: 2.7.1
+### Current ROCm Version: 2.7.2
 
+- [Hotfix release ROCm 2.7.2](#hotfix-release-rocm-2.7.2)
 - [Hotfix release ROCm 2.7.1](#hotfix-release-rocm-2.7.1)
 - [New features and enhancements in ROCm 2.7](#new-features-and-enhancements-in-rocm-26)
 - [The latest ROCm platform - ROCm 2.7](#the-latest-rocm-platform---rocm-260)
@@ -17,7 +18,7 @@ Please refer ROCm Documentation [here](https://rocm-documentation.readthedocs.io
 - [Installing from AMD ROCm repositories](#installing-from-amd-rocm-repositories)
   * [ROCm Binary Package Structure](#rocm-binary-package-structure)
   * [Ubuntu Support - installing from a Debian repository](#ubuntu-support---installing-from-a-debian-repository)
-  * [CentOS/RHEL 7 (7.4, 7.5, 7.6) Support](#centosrhel-7-74-75-76-support)
+  * [CentOS/RHEL 7 (7.6) Support](#centosrhel-7-76-support)
 - [Known issues / workarounds](#known-issues--workarounds)
 - [Closed source components](#closed-source-components)
 - [Getting ROCm source code](#getting-rocm-source-code)
@@ -26,6 +27,14 @@ Please refer ROCm Documentation [here](https://rocm-documentation.readthedocs.io
   * [Building the ROCm source code](#building-the-rocm-source-code)
 - [Deprecation Notice](#deprecation-notice)
 - [Final notes](#final-notes)
+
+#### Hotfix release ROCm 2.7.2
+
+This release is a hotfix for ROCm release 2.7.
+
+#### Defect fixed in ROCm 2.7.2
+
+A defect in upgrades from older ROCm releases has been fixed.
 
 #### Hotfix release ROCm 2.7.1
 
@@ -111,7 +120,7 @@ The latest supported version of the drivers, tools, libraries and source code fo
   - [rocminfo](https://github.com/RadeonOpenCompute/rocminfo/tree/roc-2.7.0)
   - [ROCm Bandwidth Test](https://github.com/RadeonOpenCompute/rocm_bandwidth_test/tree/roc-2.7.0)
 * ROCm Development Tools
-  - [HCC compiler](https://github.com/RadeonOpenCompute/hcc/tree/roc-hcc-2.7.0)
+  - [HCC compiler](https://github.com/RadeonOpenCompute/hcc/tree/roc-hcc-2.7.2)
   - [HIP](https://github.com/ROCm-Developer-Tools/HIP/tree/roc-2.7.0)
   - [ROCm Device Libraries](https://github.com/RadeonOpenCompute/ROCm-Device-Libs/tree/roc-hcc-2.7.0)
   - ROCm OpenCL, which is created from the following components:
@@ -129,7 +138,7 @@ The latest supported version of the drivers, tools, libraries and source code fo
   - [ROCr Debug Agent](https://github.com/ROCm-Developer-Tools/rocr_debug_agent/tree/roc-2.7.0)
   - [ROCm Code Object Manager](https://github.com/RadeonOpenCompute/ROCm-CompilerSupport/tree/roc-2.7.0)
   - [ROC Profiler](https://github.com/ROCm-Developer-Tools/rocprofiler/tree/roc-2.6.x)
-  - [ROC Tracer](https://github.com/ROCm-Developer-Tools/roctracer/tree/roc-2.7.x)
+  - [ROC Tracer](https://github.com/ROCm-Developer-Tools/roctracer/tree/roc-2.7.2)
   - [Radeon Compute Profiler](https://github.com/GPUOpen-Tools/RCP/tree/3a49405)
   - Example Applications:
     - [HCC Examples](https://github.com/ROCm-Developer-Tools/HCC-Example-Application/tree/ffd65333)
