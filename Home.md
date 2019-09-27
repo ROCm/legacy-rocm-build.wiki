@@ -8,7 +8,7 @@ Please refer ROCm Documentation [here](https://rocm-documentation.readthedocs.io
 - [Hotfix release ROCm 2.7.2](#hotfix-release-rocm-272)
 - [Hotfix release ROCm 2.7.1](#hotfix-release-rocm-271)
 - [New features and enhancements in ROCm 2.7](#new-features-and-enhancements-in-rocm-27)
-- [The latest ROCm platform - ROCm 2.7](#the-latest-rocm-platform---rocm-270)
+- [The latest ROCm platform - ROCm 2.7](#the-latest-rocm-platform---rocm-27)
 - [Hardware Support](#hardware-support)
   * [Supported GPUs](#supported-gpus)
   * [Supported CPUs](#supported-cpus)
