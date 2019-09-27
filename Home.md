@@ -5,10 +5,10 @@ Please refer ROCm Documentation [here](https://rocm-documentation.readthedocs.io
 
 ### Current ROCm Version: 2.7.2
 
-- [Hotfix release ROCm 2.7.2](#hotfix-release-rocm-2.7.2)
-- [Hotfix release ROCm 2.7.1](#hotfix-release-rocm-2.7.1)
-- [New features and enhancements in ROCm 2.7](#new-features-and-enhancements-in-rocm-26)
-- [The latest ROCm platform - ROCm 2.7](#the-latest-rocm-platform---rocm-260)
+- [Hotfix release ROCm 2.7.2](#hotfix-release-rocm-272)
+- [Hotfix release ROCm 2.7.1](#hotfix-release-rocm-271)
+- [New features and enhancements in ROCm 2.7](#new-features-and-enhancements-in-rocm-27)
+- [The latest ROCm platform - ROCm 2.7](#the-latest-rocm-platform---rocm-270)
 - [Hardware Support](#hardware-support)
   * [Supported GPUs](#supported-gpus)
   * [Supported CPUs](#supported-cpus)
