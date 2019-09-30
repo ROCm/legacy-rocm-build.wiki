@@ -111,10 +111,6 @@ ROCm officially supports AMD GPUs that use following chips:
       Instinct MI8
    *  “Polaris 10” chips, such as on the AMD Radeon RX 580 and Radeon
       Instinct MI6
-   *  “Polaris 11” chips, such as on the AMD Radeon RX 570 and Radeon
-      Pro WX 4100
-   *  “Polaris 12” chips, such as on the AMD Radeon RX 550 and Radeon RX
-      540
 
 -  GFX9 GPUs
 
@@ -198,11 +194,9 @@ does not support PCIe atomics.
 
 If you attempt to run ROCm on a system without proper PCIe atomic
 support, you may see an error in the kernel log (``dmesg``):
-
-::
-
+```
    kfd: skipped device 1002:7300, PCI rejects atomics
-
+```
 Experimental support for our Hawaii (GFX7) GPUs (Radeon R9 290, R9 390,
 FirePro W9100, S9150, S9170) does not require or take advantage of PCIe
 Atomics. However, we still recommend that you use a CPU from the list
@@ -445,7 +439,7 @@ If the key signature verification is failed while update, please re-add the key 
 ROCm apt repository. The current rocm.gpg.key is not available in a standard key ring 
 distribution, but has the following sha1sum hash:
 
-`f7f8147431c75e505c58a6f3a3548510869357a6  rocm.gpg.key`
+`e85a40d1a43453fe37d63aa6899bc96e08f2817a  rocm.gpg.key`
 
 ##### Install
 
